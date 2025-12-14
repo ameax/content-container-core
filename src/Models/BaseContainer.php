@@ -28,13 +28,13 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property ContainerLayoutContract $layout
  * @property string|null $slot
  * @property string|null $label
- * @property array $data
+ * @property array<string, mixed> $data
  * @property int $sort
  * @property bool $is_active
  * @property string $schedule_type
  * @property \Illuminate\Support\Carbon|null $display_from
  * @property \Illuminate\Support\Carbon|null $display_to
- * @property array|null $recurring_settings
+ * @property array<string, mixed>|null $recurring_settings
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  *
@@ -83,11 +83,15 @@ abstract class BaseContainer extends Model implements Htmlable
 
     /**
      * Tracks which containers have been rendered to prevent circular references.
+     *
+     * @var array<int, int>
      */
     private static array $renderingStack = [];
 
     /**
      * Get the parent containerable model (Page, Manufacturer, etc.).
+     *
+     * @return MorphTo<Model, $this>
      */
     public function containerable(): MorphTo
     {
@@ -96,6 +100,8 @@ abstract class BaseContainer extends Model implements Htmlable
 
     /**
      * Get container references for container collections.
+     *
+     * @return HasMany<BaseContainerReference, $this>
      */
     public function containerReferences(): HasMany
     {

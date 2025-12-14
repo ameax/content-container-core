@@ -45,11 +45,15 @@ abstract class BaseContainerReference extends Model
     /**
      * Get the container model class to use for relationships.
      * Override in project to return the concrete Container class.
+     *
+     * @return class-string<BaseContainer>
      */
     abstract protected function getContainerClass(): string;
 
     /**
      * Get the collection container that this reference belongs to.
+     *
+     * @return BelongsTo<BaseContainer, $this>
      */
     public function collection(): BelongsTo
     {
@@ -58,6 +62,8 @@ abstract class BaseContainerReference extends Model
 
     /**
      * Get the referenced container.
+     *
+     * @return BelongsTo<BaseContainer, $this>
      */
     public function referencedContainer(): BelongsTo
     {
