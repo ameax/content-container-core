@@ -8,10 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
- * Base container reference model for container collections.
+ * Container reference model for container collections.
  *
  * This model links collection containers to their referenced containers.
- * Projects should extend this to specify their concrete Container model.
  *
  * @property int $id
  * @property int $collection_container_id
@@ -19,14 +18,14 @@ use Illuminate\Support\Carbon;
  * @property int $sort
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property-read BaseContainer $collection
- * @property-read BaseContainer $referencedContainer
+ * @property-read Container $collection
+ * @property-read Container $referencedContainer
  *
  * @method static Builder<static> newModelQuery()
  * @method static Builder<static> newQuery()
  * @method static Builder<static> query()
  */
-abstract class BaseContainerReference extends Model
+class ContainerReference extends Model
 {
     /**
      * The table associated with the model.
@@ -44,16 +43,25 @@ abstract class BaseContainerReference extends Model
 
     /**
      * Get the container model class to use for relationships.
-     * Override in project to return the concrete Container class.
+     * Override in project to return a custom Container class.
      *
-     * @return class-string<BaseContainer>
+     * @return class-string<Container>
      */
-    abstract protected function getContainerClass(): string;
+    protected function getContainerClass(): string
+    {
+        $configuredClass = config('content-container-core.models.container');
+
+        if ($configuredClass && class_exists($configuredClass)) {
+            return $configuredClass;
+        }
+
+        return Container::class;
+    }
 
     /**
      * Get the collection container that this reference belongs to.
      *
-     * @return BelongsTo<BaseContainer, $this>
+     * @return BelongsTo<Container, $this>
      */
     public function collection(): BelongsTo
     {
@@ -63,7 +71,7 @@ abstract class BaseContainerReference extends Model
     /**
      * Get the referenced container.
      *
-     * @return BelongsTo<BaseContainer, $this>
+     * @return BelongsTo<Container, $this>
      */
     public function referencedContainer(): BelongsTo
     {

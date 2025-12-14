@@ -12,8 +12,8 @@ return [
     |
     */
     'models' => [
-        'container' => \Ameax\ContentContainerCore\Models\BaseContainer::class,
-        'container_reference' => \Ameax\ContentContainerCore\Models\BaseContainerReference::class,
+        'container' => \Ameax\ContentContainerCore\Models\Container::class,
+        'container_reference' => \Ameax\ContentContainerCore\Models\ContainerReference::class,
     ],
 
     /*
@@ -34,6 +34,9 @@ return [
 
         // ContextFilterContract implementation
         'context_filter' => null,
+
+        // LinkResolverContract implementation
+        'link' => null,
     ],
 
     /*

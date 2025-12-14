@@ -23,7 +23,7 @@ trait HasContainers
      */
     protected function getContainerClass(): string
     {
-        return config('content-container.models.container', \Ameax\ContentContainerCore\Models\BaseContainer::class);
+        return config('content-container-core.models.container', \Ameax\ContentContainerCore\Models\Container::class);
     }
 
     /**

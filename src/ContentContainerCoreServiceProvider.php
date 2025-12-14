@@ -3,6 +3,7 @@
 namespace Ameax\ContentContainerCore;
 
 use Ameax\ContentContainerCore\Contracts\ContextFilterContract;
+use Ameax\ContentContainerCore\Contracts\LinkResolverContract;
 use Ameax\ContentContainerCore\Contracts\UrlResolverContract;
 use Ameax\ContentContainerCore\Contracts\ViewResolverContract;
 use Spatie\LaravelPackageTools\Package;
@@ -53,6 +54,12 @@ class ContentContainerCoreServiceProvider extends PackageServiceProvider
         $contextFilterClass = config('content-container-core.resolvers.context_filter');
         if ($contextFilterClass && class_exists($contextFilterClass)) {
             $this->app->singleton(ContextFilterContract::class, $contextFilterClass);
+        }
+
+        // LinkResolver binding
+        $linkResolverClass = config('content-container-core.resolvers.link');
+        if ($linkResolverClass && class_exists($linkResolverClass)) {
+            $this->app->singleton(LinkResolverContract::class, $linkResolverClass);
         }
     }
 }
