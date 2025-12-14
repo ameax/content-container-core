@@ -1,0 +1,59 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create(config('content-container-core.tables.containers', 'containers'), function (Blueprint $table) {
+            $table->id();
+
+            // Polymorphic relation to parent entity (Page, Manufacturer, Brand, etc.)
+            $table->morphs('containerable');
+
+            // Container type and layout
+            $table->string('type');
+            $table->string('layout')->default('default');
+            $table->string('slot')->nullable();
+
+            // Content
+            $table->string('label')->nullable();
+            $table->json('data')->nullable();
+
+            // Ordering
+            $table->integer('sort')->default(0);
+
+            // Visibility
+            $table->boolean('is_active')->default(true);
+
+            // Scheduling
+            $table->string('schedule_type')->default('none');
+            $table->timestamp('display_from')->nullable();
+            $table->timestamp('display_to')->nullable();
+            $table->json('recurring_settings')->nullable();
+
+            // Context column - projects may add their own (e.g., tenant_id, team_id)
+            // $table->foreignId('tenant_id')->nullable()->constrained();
+
+            $table->timestamps();
+
+            // Indexes
+            $table->index(['containerable_type', 'containerable_id', 'is_active', 'sort']);
+            $table->index(['schedule_type', 'display_from', 'display_to']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists(config('content-container-core.tables.containers', 'containers'));
+    }
+};

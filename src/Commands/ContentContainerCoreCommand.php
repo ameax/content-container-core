@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorName\Skeleton\Commands;
+namespace Ameax\ContentContainerCore\Commands;
 
 use Illuminate\Console\Command;
 
-class SkeletonCommand extends Command
+class ContentContainerCoreCommand extends Command
 {
-    public $signature = 'skeleton';
+    public $signature = 'content-container-core';
 
     public $description = 'My command';
 

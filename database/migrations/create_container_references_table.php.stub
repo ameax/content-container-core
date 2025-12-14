@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create(config('content-container-core.tables.container_references', 'container_references'), function (Blueprint $table) {
+            $table->id();
+
+            // The container collection that holds this reference
+            $table->foreignId('collection_container_id')
+                ->constrained(config('content-container-core.tables.containers', 'containers'))
+                ->onDelete('cascade');
+
+            // The container being referenced
+            $table->foreignId('referenced_container_id')
+                ->constrained(config('content-container-core.tables.containers', 'containers'))
+                ->onDelete('cascade');
+
+            // Ordering within the collection
+            $table->integer('sort')->default(0);
+
+            $table->timestamps();
+
+            // Indexes
+            $table->index(['collection_container_id', 'sort']);
+            $table->unique(['collection_container_id', 'referenced_container_id']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists(config('content-container-core.tables.container_references', 'container_references'));
+    }
+};
