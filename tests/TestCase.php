@@ -2,9 +2,9 @@
 
 namespace Ameax\ContentContainerCore\Tests;
 
+use Ameax\ContentContainerCore\ContentContainerCoreServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Orchestra\Testbench\TestCase as Orchestra;
-use Ameax\ContentContainerCore\ContentContainerCoreServiceProvider;
 
 class TestCase extends Orchestra
 {
