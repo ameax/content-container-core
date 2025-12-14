@@ -1,10 +1,17 @@
 {
     "name": "ameax/content-container-core",
-    "description": "This is my package content-container-core",
+    "description": "A flexible, framework-agnostic content container system for Laravel applications with support for multiple container types, layouts, scheduling, and multi-tenant context filtering.",
     "keywords": [
         "ameax",
         "laravel",
-        "content-container-core"
+        "content-container",
+        "cms",
+        "content-management",
+        "containers",
+        "polymorphic",
+        "multi-tenant",
+        "scheduling",
+        "layouts"
     ],
     "homepage": "https://github.com/ameax/content-container-core",
     "license": "MIT",
