@@ -3,6 +3,7 @@
 namespace Ameax\ContentContainerCore\Traits;
 
 use Ameax\ContentContainerCore\Contracts\ContextFilterContract;
+use Ameax\ContentContainerCore\Models\Container;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
@@ -23,7 +24,7 @@ trait HasContainers
      */
     protected function getContainerClass(): string
     {
-        return config('content-container-core.models.container', \Ameax\ContentContainerCore\Models\Container::class);
+        return config('content-container-core.models.container', Container::class);
     }
 
     /**

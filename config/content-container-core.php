@@ -1,5 +1,8 @@
 <?php
 
+use Ameax\ContentContainerCore\Models\Container;
+use Ameax\ContentContainerCore\Models\ContainerReference;
+
 // config for Ameax/ContentContainerCore
 return [
     /*
@@ -12,8 +15,8 @@ return [
     |
     */
     'models' => [
-        'container' => \Ameax\ContentContainerCore\Models\Container::class,
-        'container_reference' => \Ameax\ContentContainerCore\Models\ContainerReference::class,
+        'container' => Container::class,
+        'container_reference' => ContainerReference::class,
     ],
 
     /*
