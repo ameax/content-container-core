@@ -2,10 +2,10 @@
 
 namespace Ameax\ContentContainerCore\Tests\Fixtures;
 
-use Ameax\ContentContainerCore\Models\BaseContainer;
+use Ameax\ContentContainerCore\Models\Container;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class TestContainer extends BaseContainer
+class TestContainer extends Container
 {
     protected $table = 'containers';
 
