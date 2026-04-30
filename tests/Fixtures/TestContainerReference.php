@@ -2,9 +2,9 @@
 
 namespace Ameax\ContentContainerCore\Tests\Fixtures;
 
-use Ameax\ContentContainerCore\Models\BaseContainerReference;
+use Ameax\ContentContainerCore\Models\ContainerReference;
 
-class TestContainerReference extends BaseContainerReference
+class TestContainerReference extends ContainerReference
 {
     protected $table = 'container_references';
 
