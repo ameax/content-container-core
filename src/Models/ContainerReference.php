@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use InvalidArgumentException;
 
 /**
  * Container reference model for container collections.
@@ -51,7 +52,13 @@ class ContainerReference extends Model
     {
         $configuredClass = config('content-container-core.models.container');
 
-        if ($configuredClass && class_exists($configuredClass)) {
+        if (is_string($configuredClass) && class_exists($configuredClass)) {
+            if (! is_a($configuredClass, Container::class, true)) {
+                throw new InvalidArgumentException(
+                    "Configured container model [{$configuredClass}] must extend ".Container::class.'.'
+                );
+            }
+
             return $configuredClass;
         }
 
