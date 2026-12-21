@@ -48,7 +48,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property array<string, mixed> $data
  * @property int $sort
  * @property bool $is_active
- * @property string $schedule_type
+ * @property ScheduleType|string $schedule_type
  * @property Carbon|null $display_from
  * @property Carbon|null $display_to
  * @property array<string, mixed>|null $recurring_settings
@@ -170,12 +170,14 @@ class Container extends Model implements HasMedia, Htmlable
             ->withResponsiveImages()
             ->nonQueued();
 
+        // nonQueued() comes before the image manipulations: those are forwarded to
+        // the image driver and typed as returning it, not the Conversion.
         $this->addMediaConversion('thumb')
+            ->nonQueued()
             ->width(400)
             ->height(300)
             ->fit(Fit::Crop, 400, 300)
-            ->background($backgroundColor)
-            ->nonQueued();
+            ->background($backgroundColor);
     }
 
     /**
@@ -225,7 +227,7 @@ class Container extends Model implements HasMedia, Htmlable
     /**
      * Get collections that reference this container.
      *
-     * @return BelongsToMany<Container, $this>
+     * @return BelongsToMany<static, $this>
      */
     public function referencingCollections(): BelongsToMany
     {
@@ -310,11 +312,15 @@ class Container extends Model implements HasMedia, Htmlable
      */
     public function isContainerCollection(): bool
     {
-        if ($this->type instanceof ContainerTypeContract) {
-            return $this->type->getValue() === 'container_collection';
+        // The base model does not cast "type"; extending models usually cast it to
+        // an enum implementing ContainerTypeContract, so handle both raw forms.
+        $type = $this->getAttribute('type');
+
+        if ($type instanceof ContainerTypeContract) {
+            return $type->getValue() === 'container_collection';
         }
 
-        return $this->type === 'container_collection';
+        return $type === 'container_collection';
     }
 
     /**
